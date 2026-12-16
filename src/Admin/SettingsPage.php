@@ -201,16 +201,16 @@ final class SettingsPage {
 	 * When the login URL changes, show it and email it to the person who
 	 * changed it, so it cannot be lost.
 	 *
-	 * @param string $old Old slug.
-	 * @param string $new New slug.
+	 * @param string $old_slug Old slug.
+	 * @param string $new_slug New slug.
 	 * @return void
 	 */
-	private function slug_changed( $old, $new ) {
-		if ( $old === $new || ! CustomLoginUrl::supported() ) {
+	private function slug_changed( $old_slug, $new_slug ) {
+		if ( $old_slug === $new_slug || ! CustomLoginUrl::supported() ) {
 			return;
 		}
 
-		if ( '' === $new ) {
+		if ( '' === $new_slug ) {
 			add_settings_error(
 				Settings::OPTION,
 				'wpclp_slug_off',
@@ -220,7 +220,7 @@ final class SettingsPage {
 			return;
 		}
 
-		$url = ( new CustomLoginUrl( Settings::sanitize( array( 'login_slug' => $new ) ) ) )->login_url();
+		$url = ( new CustomLoginUrl( Settings::sanitize( array( 'login_slug' => $new_slug ) ) ) )->login_url();
 
 		add_settings_error(
 			Settings::OPTION,

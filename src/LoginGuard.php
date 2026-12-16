@@ -69,10 +69,10 @@ final class LoginGuard {
 	public function register() {
 		if ( $this->settings['limit_enabled'] ) {
 			add_filter( 'authenticate', array( $this, 'block_locked' ), 99, 3 );
-			add_action( 'wp_login_failed', array( $this, 'record_failure' ), 10, 2 );
-			add_action( 'wp_login', array( $this, 'clear_failures' ), 10, 2 );
+			add_action( 'wp_login_failed', array( $this, 'record_failure' ) );
+			add_action( 'wp_login', array( $this, 'clear_failures' ), 10, 0 );
 		}
-		add_filter( 'wp_login_errors', array( $this, 'login_errors' ), 10, 2 );
+		add_filter( 'wp_login_errors', array( $this, 'login_errors' ) );
 	}
 
 	/**
@@ -123,11 +123,10 @@ final class LoginGuard {
 	/**
 	 * "wp_login_failed": count the failure, log a new lockout.
 	 *
-	 * @param string        $username Username that was tried.
-	 * @param WP_Error|null $error    Why it failed.
+	 * @param string $username Username that was tried.
 	 * @return void
 	 */
-	public function record_failure( $username, $error = null ) {
+	public function record_failure( $username ) {
 		$ip       = $this->client_ip();
 		$was_open = 0 === $this->limiter->lockout_remaining( $ip );
 
@@ -151,11 +150,9 @@ final class LoginGuard {
 	/**
 	 * "wp_login": a successful login resets the counter.
 	 *
-	 * @param string       $user_login Username.
-	 * @param WP_User|null $user       User.
 	 * @return void
 	 */
-	public function clear_failures( $user_login, $user = null ) {
+	public function clear_failures() {
 		$this->limiter->clear_failures( $this->client_ip() );
 	}
 
@@ -163,11 +160,10 @@ final class LoginGuard {
 	 * "wp_login_errors": generic credential errors, attempts left and the
 	 * lockout notice on the login screen.
 	 *
-	 * @param WP_Error $errors      Errors to show.
-	 * @param string   $redirect_to Redirect target.
+	 * @param WP_Error $errors Errors to show.
 	 * @return WP_Error
 	 */
-	public function login_errors( $errors, $redirect_to = '' ) {
+	public function login_errors( $errors ) {
 		if ( ! $errors instanceof WP_Error ) {
 			return $errors;
 		}

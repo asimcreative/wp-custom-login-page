@@ -76,12 +76,12 @@ final class Branding {
 
 	/**
 	 * Where the logo links to: the chosen URL, else the site's home page
-	 * (WordPress links to wordpress.org by default).
+	 * (WordPress links to wordpress.org by default). Hooked to
+	 * "login_headerurl"; the default URL passed in is not needed.
 	 *
-	 * @param string $url Default URL.
 	 * @return string
 	 */
-	public function header_url( $url ) {
+	public function header_url() {
 		return self::logo_link( $this->settings );
 	}
 
@@ -101,12 +101,11 @@ final class Branding {
 
 	/**
 	 * Logo text (screen readers, and the link title): the chosen text, else
-	 * the site name.
+	 * the site name. Hooked to "login_headertext".
 	 *
-	 * @param string $text Default text.
 	 * @return string
 	 */
-	public function header_text( $text ) {
+	public function header_text() {
 		return self::logo_text( $this->settings );
 	}
 

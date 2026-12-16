@@ -117,14 +117,10 @@ final class CustomLoginUrl {
 	 * @return string
 	 */
 	public function login_url( $scheme = null ) {
-		$structure = (string) get_option( 'permalink_structure' );
+		$structure      = (string) get_option( 'permalink_structure' );
+		$trailing_slash = '/' === substr( $structure, -1 );
 
-		return LoginUrl::build(
-			home_url( '/', $scheme ),
-			$this->settings['login_slug'],
-			'' !== $structure,
-			'/' === substr( $structure, -1 )
-		);
+		return LoginUrl::build( home_url( '/', $scheme ), $this->settings['login_slug'], '' !== $structure, $trailing_slash );
 	}
 
 	/**
