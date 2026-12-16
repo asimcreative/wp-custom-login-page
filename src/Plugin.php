@@ -33,6 +33,30 @@ final class Plugin {
 		self::$booted = true;
 
 		add_action( 'init', array( __CLASS__, 'load_textdomain' ) );
+
+		$settings = self::settings();
+
+		( new Branding( $settings ) )->register();
+	}
+
+	/**
+	 * Effective settings: stored values merged over defaults, then the
+	 * "wpclp_settings" filter, then sanitized again.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function settings() {
+		$settings = Settings::from_storage( get_option( Settings::OPTION, array() ) );
+
+		/**
+		 * Filter the effective settings, for example to force a brand colour
+		 * from code. The result is sanitized again.
+		 *
+		 * @param array<string, mixed> $settings Settings.
+		 */
+		$filtered = apply_filters( 'wpclp_settings', $settings );
+
+		return Settings::from_storage( is_array( $filtered ) ? $filtered : $settings );
 	}
 
 	/**

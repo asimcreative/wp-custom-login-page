@@ -1,0 +1,117 @@
+/*
+ * WP Custom Login Page: login screen styles.
+ *
+ * Every value comes from a custom property printed inline from the
+ * settings. The fallbacks are the WordPress defaults, so a setting that is
+ * left empty looks exactly like core.
+ */
+
+body.login {
+	background-color: var(--wpclp-bg, #f0f0f1);
+	background-image: var(--wpclp-bg-image, none);
+	background-size: var(--wpclp-bg-size, auto);
+	background-repeat: var(--wpclp-bg-repeat, no-repeat);
+	background-position: center center;
+	background-attachment: fixed;
+}
+
+/* Logo: only when a custom logo is set (body class added by the plugin). */
+body.wpclp-has-logo #login h1 a,
+body.wpclp-has-logo .wp-login-logo a {
+	background-image: var(--wpclp-logo);
+	background-size: contain;
+	background-position: center;
+	background-repeat: no-repeat;
+	width: var(--wpclp-logo-w, 84px);
+	height: var(--wpclp-logo-h, 84px);
+	max-width: 100%;
+}
+
+/* Form box. */
+.login form,
+.login #login_error,
+.login .message,
+.login .notice,
+.login .success {
+	border-radius: var(--wpclp-radius, 0);
+}
+
+.login form {
+	background: var(--wpclp-form-bg, #fff);
+	color: var(--wpclp-form-text, #3c434a);
+}
+
+.login form label,
+.login form .forgetmenot label,
+.login form p,
+.login .language-switcher label {
+	color: var(--wpclp-form-text, #3c434a);
+}
+
+/* Links under the form. */
+.login #nav a,
+.login #backtoblog a,
+.login .privacy-policy-page-link a,
+.login form .indicator-hint a {
+	color: var(--wpclp-link, #50575e);
+}
+
+.login #nav a:hover,
+.login #nav a:focus,
+.login #backtoblog a:hover,
+.login #backtoblog a:focus,
+.login .privacy-policy-page-link a:hover,
+.login .privacy-policy-page-link a:focus {
+	color: var(--wpclp-link, #135e96);
+	text-decoration: underline;
+}
+
+/* Primary button. */
+.login .button-primary,
+.login .button.button-primary {
+	background: var(--wpclp-button, #2271b1);
+	border-color: var(--wpclp-button, #2271b1);
+	color: var(--wpclp-button-text, #fff);
+	border-radius: var(--wpclp-radius, 3px);
+}
+
+.login .button-primary:hover,
+.login .button-primary:focus,
+.login .button.button-primary:hover,
+.login .button.button-primary:focus {
+	background: var(--wpclp-button-hover, #135e96);
+	border-color: var(--wpclp-button-hover, #135e96);
+	color: var(--wpclp-button-text, #fff);
+}
+
+.login .button-primary:focus {
+	box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--wpclp-button, #2271b1);
+}
+
+/* Secondary buttons (show password, language switcher) follow the link colour. */
+.login .button.wp-hide-pw,
+.login .button.wp-hide-pw .dashicons {
+	color: var(--wpclp-link, #2271b1);
+}
+
+/* Inputs: focus ring in the button colour. */
+.login input[type="text"]:focus,
+.login input[type="password"]:focus,
+.login input[type="email"]:focus,
+.login input[type="checkbox"]:focus {
+	border-color: var(--wpclp-button, #2271b1);
+	box-shadow: 0 0 0 1px var(--wpclp-button, #2271b1);
+}
+
+/* Lockout and attempt notices. */
+.login .wpclp-attempts {
+	display: block;
+	margin-top: 0.5em;
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.login * {
+		transition: none !important;
+	}
+}
