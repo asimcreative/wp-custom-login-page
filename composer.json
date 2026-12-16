@@ -1,0 +1,50 @@
+{
+    "name": "asimcreative/wp-custom-login-page",
+    "description": "Brand the WordPress login page (logo, colours, background, custom CSS) with a live preview, an optional custom login URL and login attempt limits with lockout.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/asimcreative/wp-custom-login-page",
+    "keywords": [
+        "wordpress",
+        "wordpress-plugin",
+        "custom-login",
+        "login-page",
+        "wp-login",
+        "limit-login-attempts",
+        "hide-login"
+    ],
+    "authors": [
+        {
+            "name": "Muhammad Asim Saleem",
+            "homepage": "https://www.asimsaleem.dev"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "phpunit/phpunit": "^9.6",
+        "wp-coding-standards/wpcs": "^3.1"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AsimSaleem\\CustomLoginPage\\": "src/",
+            "AsimSaleem\\CustomLoginPage\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpcs": "phpcs",
+        "phpcbf": "phpcbf"
+    },
+    "config": {
+        "platform": {
+            "php": "7.4.33"
+        },
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}
