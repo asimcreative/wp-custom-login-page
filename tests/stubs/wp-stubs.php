@@ -197,3 +197,15 @@ if ( ! function_exists( 'home_url' ) ) {
 		return rtrim( $home, '/' ) . '/' . ltrim( $path, '/' );
 	}
 }
+
+if ( ! function_exists( 'get_bloginfo' ) ) {
+	function get_bloginfo( $show = '', $filter = 'raw' ) {
+		return 'name' === $show ? 'Karachi Traders' : '';
+	}
+}
+
+if ( ! function_exists( 'wp_get_attachment_image_url' ) ) {
+	function wp_get_attachment_image_url( $id, $size = 'thumbnail' ) {
+		return 42 === $id ? 'https://example.com/wp-content/uploads/logo.png' : false;
+	}
+}
