@@ -187,3 +187,13 @@ if ( ! function_exists( 'restore_current_blog' ) ) {
 		return true;
 	}
 }
+
+if ( ! function_exists( 'home_url' ) ) {
+	function home_url( $path = '', $scheme = null ) {
+		$home = isset( $GLOBALS['wpclp_test_home'] ) ? $GLOBALS['wpclp_test_home'] : 'https://example.com';
+		if ( 'https' === $scheme ) {
+			$home = preg_replace( '#^http://#', 'https://', $home );
+		}
+		return rtrim( $home, '/' ) . '/' . ltrim( $path, '/' );
+	}
+}

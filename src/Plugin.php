@@ -38,6 +38,7 @@ final class Plugin {
 
 		( new Branding( $settings ) )->register();
 		( new LoginGuard( $settings ) )->register();
+		( new CustomLoginUrl( $settings ) )->register();
 	}
 
 	/**
