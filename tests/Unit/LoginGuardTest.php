@@ -198,7 +198,16 @@ final class LoginGuardTest extends TestCase {
 		$_SERVER['HTTP_CF_CONNECTING_IP'] = '198.51.100.20';
 
 		$this->assertSame( '203.0.113.5', $this->guard()->client_ip() );
-		$this->assertSame( '198.51.100.20', $this->guard( array( 'ip_source' => 'HTTP_CF_CONNECTING_IP' ) )->client_ip() );
+		$this->assertSame( '203.0.113.5', $this->guard( array( 'ip_source' => 'HTTP_CF_CONNECTING_IP' ) )->client_ip(), 'Header ignored: no trusted proxies.' );
+		$this->assertSame(
+			'198.51.100.20',
+			$this->guard(
+				array(
+					'ip_source'       => 'HTTP_CF_CONNECTING_IP',
+					'trusted_proxies' => array( '203.0.113.0/24' ),
+				)
+			)->client_ip()
+		);
 
 		$GLOBALS['wpclp_test_filters']['wpclp_client_ip'] = function () {
 			return 'not-an-ip';

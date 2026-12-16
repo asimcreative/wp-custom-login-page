@@ -67,6 +67,7 @@ final class Settings {
 			'lockout_minutes'        => 20,
 			'ip_source'              => 'REMOTE_ADDR',
 			'allowlist'              => array(),
+			'trusted_proxies'        => array(),
 		);
 	}
 
@@ -129,6 +130,7 @@ final class Settings {
 		$clean['lockout_minutes'] = self::int_between( $input, 'lockout_minutes', 1, self::LOCKOUT_MAX, $defaults['lockout_minutes'] );
 		$clean['ip_source']       = self::choice( $input, 'ip_source', self::IP_SOURCES, $defaults['ip_source'] );
 		$clean['allowlist']       = isset( $input['allowlist'] ) ? self::allowlist( $input['allowlist'] ) : array();
+		$clean['trusted_proxies'] = isset( $input['trusted_proxies'] ) ? self::allowlist( $input['trusted_proxies'] ) : array();
 
 		return $clean;
 	}
@@ -197,8 +199,8 @@ final class Settings {
 	}
 
 	/**
-	 * IP allowlist: one IP or CIDR range per line (or an array), invalid
-	 * entries dropped, duplicates removed.
+	 * List of IPs and CIDR ranges (the allowlist and the trusted proxies):
+	 * one per line (or an array), invalid entries dropped, duplicates removed.
 	 *
 	 * @param mixed $value Raw value.
 	 * @return string[]

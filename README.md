@@ -28,7 +28,7 @@ Client sites should not greet their owners with the WordPress logo, and the logi
 - **Safe fallback** for the custom URL: reserved words (`login`, `admin`, `wp-admin`, ...) and addresses used by existing posts or pages are refused, the new URL is shown and emailed to you when it changes, nothing is written to `.htaccess`, and one line in `wp-config.php` switches it off if you forget it.
 - **Limit login attempts**: lock an address out after N failures within M minutes, for a time you choose. Works for the login form and XML-RPC, and blocks even a correct password during a lockout.
 - **IPv6 aware**: IPv6 addresses are counted per /64 network, so an attacker cannot rotate through the billions of addresses in one connection.
-- **Proxy aware, safely**: reads `REMOTE_ADDR` by default; choose Cloudflare, `X-Forwarded-For` or `X-Real-IP` only if your site really sits behind that proxy.
+- **Proxy aware, safely**: reads `REMOTE_ADDR` by default. Cloudflare, `X-Forwarded-For` or `X-Real-IP` are read only when the request comes from a trusted proxy you list, and `X-Forwarded-For` is read from the right, so a client cannot fake its address by sending the header itself.
 - **Allowlist** of IP addresses and CIDR ranges (IPv4 and IPv6) that are never locked out.
 - **Attempts left** shown on the login form, and a clear lockout message.
 - **Generic error messages**: "The username or password is incorrect." instead of telling attackers which usernames exist.
@@ -91,6 +91,7 @@ Settings are stored in the `wpclp_settings` option and edited under **Settings â
 | Within (minutes) | `window_minutes` | 1-1440 | `15` |
 | Lockout length (minutes) | `lockout_minutes` | 1-10080 | `20` |
 | Visitor address from | `ip_source` | `REMOTE_ADDR`, `HTTP_CF_CONNECTING_IP`, `HTTP_X_FORWARDED_FOR`, `HTTP_X_REAL_IP` | `REMOTE_ADDR` |
+| Trusted proxies | `trusted_proxies` | IPs and CIDR ranges, max 100 | empty (headers ignored) |
 | Allowlist | `allowlist` | IPs and CIDR ranges, max 100 | empty |
 | Generic error messages | `generic_errors` | bool | `true` |
 
@@ -133,7 +134,7 @@ It is noise reduction. Bots that hammer `/wp-login.php` get a 404 and stop filli
 3 to 50 lowercase letters, digits, dashes or underscores. WordPress words (`login`, `admin`, `wp-admin`, `dashboard`, `feed`, ...) and the address of any existing post or page are refused.
 
 **My site is behind Cloudflare. Everyone gets locked out together.**
-Behind a proxy every visitor arrives from the proxy's address. Set **Visitor address comes from** to Cloudflare (or your proxy's header). Do not choose a header if the site is not behind that proxy: anyone could fake it.
+Behind a proxy every visitor arrives from the proxy's address. Set **Visitor address comes from** to Cloudflare (or your proxy's header) and list the addresses the proxy connects from under **Trusted proxies** (for Cloudflare, the ranges published at [cloudflare.com/ips](https://www.cloudflare.com/ips/)). The header is only read when `REMOTE_ADDR` is one of those trusted proxies, so a visitor who reaches the server directly cannot fake an address. For `X-Forwarded-For`, the plugin reads the list from the right, skips trusted proxies and uses the first address that is not one; anything the client put at the left of the header is ignored.
 
 **I locked myself out.**
 Wait for the lockout to end, ask another administrator to click **Unlock**, or add your IP to the allowlist from another network. You can also delete the plugin's `wpclp_l_*` transients.

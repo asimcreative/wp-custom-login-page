@@ -98,28 +98,57 @@ final class Ip {
 	/**
 	 * The visitor's address.
 	 *
-	 * REMOTE_ADDR is the only value a client cannot fake. Proxy headers are
-	 * read only when the site owner says the site sits behind such a proxy
-	 * (Cloudflare, a load balancer); otherwise an attacker could send a new
-	 * fake address with every request and never be locked out. Falls back
-	 * to REMOTE_ADDR when the header is missing or invalid.
+	 * REMOTE_ADDR is the only value a client cannot fake, and it is used
+	 * unless both of these hold:
 	 *
-	 * @param array  $server $_SERVER (or a test array).
-	 * @param string $source Key to read, one of Settings::IP_SOURCES.
+	 * - the site owner picked a proxy header (Cloudflare, X-Forwarded-For,
+	 *   X-Real-IP), and
+	 * - REMOTE_ADDR is one of the trusted proxies the site owner listed.
+	 *
+	 * Without the second check anyone who reaches the server directly could
+	 * send a new fake address with every request and never be locked out,
+	 * or pose as an allowlisted address.
+	 *
+	 * X-Forwarded-For is "client, proxy1, proxy2" and every proxy appends
+	 * the address it received the request from, but the client can send the
+	 * header with any value already in it. The list is therefore read from
+	 * the right: trusted proxies are skipped and the first address that is
+	 * not a trusted proxy is the visitor. Falls back to REMOTE_ADDR when the
+	 * header is missing or invalid.
+	 *
+	 * @param array    $server  $_SERVER (or a test array).
+	 * @param string   $source  Key to read, one of Settings::IP_SOURCES.
+	 * @param string[] $trusted Trusted proxy addresses and CIDR ranges.
 	 * @return string Address, or "" when none is valid.
 	 */
-	public static function resolve( array $server, $source = 'REMOTE_ADDR' ) {
-		if ( 'REMOTE_ADDR' !== $source && ! empty( $server[ $source ] ) && is_string( $server[ $source ] ) ) {
-			// X-Forwarded-For is "client, proxy1, proxy2": the left-most valid entry is the client.
-			foreach ( explode( ',', $server[ $source ] ) as $candidate ) {
-				$candidate = self::strip_port( trim( $candidate ) );
-				if ( self::is_valid( $candidate ) ) {
-					return $candidate;
-				}
+	public static function resolve( array $server, $source = 'REMOTE_ADDR', array $trusted = array() ) {
+		$remote = isset( $server['REMOTE_ADDR'] ) && is_string( $server['REMOTE_ADDR'] ) ? trim( $server['REMOTE_ADDR'] ) : '';
+		if ( ! self::is_valid( $remote ) ) {
+			return '';
+		}
+
+		if ( 'REMOTE_ADDR' === $source || empty( $server[ $source ] ) || ! is_string( $server[ $source ] ) || ! self::matches_any( $remote, $trusted ) ) {
+			return $remote;
+		}
+
+		if ( 'HTTP_X_FORWARDED_FOR' !== $source ) {
+			$candidate = self::strip_port( trim( $server[ $source ] ) );
+			return self::is_valid( $candidate ) ? $candidate : $remote;
+		}
+
+		$client = $remote;
+		foreach ( array_reverse( explode( ',', $server[ $source ] ) ) as $candidate ) {
+			$candidate = self::strip_port( trim( $candidate ) );
+			if ( ! self::is_valid( $candidate ) ) {
+				// Anything left of junk cannot be trusted.
+				break;
+			}
+			$client = $candidate;
+			if ( ! self::matches_any( $candidate, $trusted ) ) {
+				break;
 			}
 		}
-		$remote = isset( $server['REMOTE_ADDR'] ) && is_string( $server['REMOTE_ADDR'] ) ? trim( $server['REMOTE_ADDR'] ) : '';
-		return self::is_valid( $remote ) ? $remote : '';
+		return $client;
 	}
 
 	/**
