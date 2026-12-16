@@ -37,6 +37,7 @@ final class Plugin {
 		$settings = self::settings();
 
 		( new Branding( $settings ) )->register();
+		( new LoginGuard( $settings ) )->register();
 	}
 
 	/**
