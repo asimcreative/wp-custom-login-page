@@ -3,6 +3,17 @@
 All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Security
+
+- The visitor address was taken from the left-most `X-Forwarded-For` entry whenever that header was chosen, and from `CF-Connecting-IP` or `X-Real-IP` without checking who sent them. A client could send its own header to get a new address on every request (and never be locked out) or to pose as an allowlisted address. Proxy headers are now read only when `REMOTE_ADDR` is a trusted proxy, and `X-Forwarded-For` is read from the right: trusted proxies are skipped and the first address that is not one is used. `REMOTE_ADDR` is still the default.
+
+### Added
+
+- "Trusted proxies" setting (`trusted_proxies`): IP addresses and CIDR ranges your proxy or load balancer connects from. Sites that read a proxy header must fill it in after updating, otherwise the direct connection address is used.
+- Tests for spoofed `X-Forwarded-For`, `CF-Connecting-IP` and `X-Real-IP` headers.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
