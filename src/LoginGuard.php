@@ -95,7 +95,7 @@ final class LoginGuard {
 		 * @param string $ip     Address (may be "").
 		 * @param array  $server The $_SERVER values that were considered.
 		 */
-		$ip = apply_filters( 'wpclp_client_ip', Ip::resolve( $server, $this->settings['ip_source'] ), $server );
+		$ip = apply_filters( 'wpclp_client_ip', Ip::resolve( $server, $this->settings['ip_source'], $this->settings['trusted_proxies'] ), $server );
 
 		return Ip::is_valid( $ip ) ? $ip : '';
 	}

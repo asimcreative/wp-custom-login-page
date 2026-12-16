@@ -24,6 +24,7 @@ final class SettingsTest extends TestCase {
 		$this->assertTrue( $defaults['limit_enabled'] );
 		$this->assertSame( 5, $defaults['max_attempts'] );
 		$this->assertSame( 'REMOTE_ADDR', $defaults['ip_source'] );
+		$this->assertSame( array(), $defaults['trusted_proxies'] );
 		$this->assertTrue( $defaults['generic_errors'] );
 	}
 
@@ -149,6 +150,12 @@ final class SettingsTest extends TestCase {
 			)
 		);
 		$this->assertSame( array( '203.0.113.10', '198.51.100.0/24', '2001:db8::/32' ), $clean['allowlist'] );
+	}
+
+	public function test_trusted_proxies_from_textarea() {
+		$clean = Settings::sanitize( array( 'trusted_proxies' => "10.0.0.0/8\nnope\n2001:DB8::/32" ) );
+		$this->assertSame( array( '10.0.0.0/8', '2001:db8::/32' ), $clean['trusted_proxies'] );
+		$this->assertSame( array(), Settings::sanitize( array() )['trusted_proxies'] );
 	}
 
 	public function test_allowlist_is_capped() {

@@ -461,7 +461,14 @@ final class SettingsPage {
 				'HTTP_X_FORWARDED_FOR'  => __( 'Proxy or load balancer (X-Forwarded-For)', 'wp-custom-login-page' ),
 				'HTTP_X_REAL_IP'        => __( 'Nginx proxy (X-Real-IP)', 'wp-custom-login-page' ),
 			),
-			__( 'Only pick a header when your site really sits behind that proxy; otherwise attackers can fake their address.', 'wp-custom-login-page' )
+			__( 'Only pick a header when your site really sits behind that proxy; otherwise attackers can fake their address. A header is only read when the request comes from one of the trusted proxies below.', 'wp-custom-login-page' )
+		);
+		printf(
+			'<p><label for="wpclp_trusted_proxies">%1$s</label><textarea id="wpclp_trusted_proxies" name="%2$s[trusted_proxies]" rows="3" class="large-text code" spellcheck="false" placeholder="10.0.0.0/8&#10;2001:db8::/32">%3$s</textarea></p><p class="description">%4$s</p>',
+			esc_html__( 'Trusted proxies', 'wp-custom-login-page' ),
+			esc_attr( Settings::OPTION ),
+			esc_textarea( implode( "\n", $settings['trusted_proxies'] ) ),
+			esc_html__( 'One IP address or CIDR range per line: the addresses your proxy or load balancer connects from. For Cloudflare, paste the ranges listed at cloudflare.com/ips. Leave empty to always use the direct connection address.', 'wp-custom-login-page' )
 		);
 		printf(
 			'<p><label for="wpclp_allowlist">%1$s</label><textarea id="wpclp_allowlist" name="%2$s[allowlist]" rows="3" class="large-text code" spellcheck="false" placeholder="203.0.113.10&#10;198.51.100.0/24">%3$s</textarea></p><p class="description">%4$s</p>',
