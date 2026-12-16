@@ -7,6 +7,9 @@
 
 namespace AsimSaleem\CustomLoginPage;
 
+use AsimSaleem\CustomLoginPage\Admin\Preview;
+use AsimSaleem\CustomLoginPage\Admin\SettingsPage;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -39,6 +42,12 @@ final class Plugin {
 		( new Branding( $settings ) )->register();
 		( new LoginGuard( $settings ) )->register();
 		( new CustomLoginUrl( $settings ) )->register();
+
+		if ( is_admin() ) {
+			( new SettingsPage() )->register();
+			( new Preview() )->register();
+			add_filter( 'plugin_action_links_' . plugin_basename( WPCLP_FILE ), array( __CLASS__, 'action_links' ) );
+		}
 	}
 
 	/**
@@ -68,5 +77,23 @@ final class Plugin {
 	 */
 	public static function load_textdomain() {
 		load_plugin_textdomain( 'wp-custom-login-page', false, dirname( plugin_basename( WPCLP_FILE ) ) . '/languages' );
+	}
+
+	/**
+	 * Add a "Settings" link on the Plugins screen.
+	 *
+	 * @param array $links Links.
+	 * @return array
+	 */
+	public static function action_links( $links ) {
+		array_unshift(
+			$links,
+			sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( SettingsPage::url() ),
+				esc_html__( 'Settings', 'wp-custom-login-page' )
+			)
+		);
+		return $links;
 	}
 }
