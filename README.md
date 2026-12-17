@@ -2,11 +2,11 @@
 
 A lightweight WordPress plugin to customize the WordPress login page: your logo, colours, background image and custom CSS, edited with a **live preview**. It can also move `wp-login.php` to a custom login URL and **limit login attempts** with a temporary lockout, so one small plugin replaces three.
 
+[![CI](https://github.com/asimcreative/wp-custom-login-page/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/wp-custom-login-page/actions/workflows/ci.yml)
 [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
 [![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/)
 [![Tested up to 7.2](https://img.shields.io/badge/tested%20up%20to-7.2-21759b.svg)](readme.txt)
-[![Tests: PHPUnit](https://img.shields.io/badge/tests-PHPUnit-informational.svg)](tests/Unit)
 [![Code style: WPCS](https://img.shields.io/badge/code%20style-WPCS-8892bf.svg)](phpcs.xml.dist)
 
 Client sites should not greet their owners with the WordPress logo, and the login form is the page bots hit most. Most login customizer plugins ship a template marketplace and load Google Fonts; most security plugins do fifty things. This plugin does the login screen well and nothing else: no external requests, no tracking, no page builder.
