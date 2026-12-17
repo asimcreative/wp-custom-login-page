@@ -2,12 +2,7 @@
 
 A lightweight WordPress plugin to customize the WordPress login page: your logo, colours, background image and custom CSS, edited with a **live preview**. It can also move `wp-login.php` to a custom login URL and **limit login attempts** with a temporary lockout, so one small plugin replaces three.
 
-[![CI](https://github.com/asimcreative/wp-custom-login-page/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/wp-custom-login-page/actions/workflows/ci.yml)
-[![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
-[![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
-[![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/)
-[![Tested up to 7.2](https://img.shields.io/badge/tested%20up%20to-7.2-21759b.svg)](readme.txt)
-[![Code style: WPCS](https://img.shields.io/badge/code%20style-WPCS-8892bf.svg)](phpcs.xml.dist)
+[![CI](https://github.com/asimcreative/wp-custom-login-page/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/wp-custom-login-page/actions/workflows/ci.yml) [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE) [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/) [![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/) [![Tested up to 7.2](https://img.shields.io/badge/tested%20up%20to-7.2-21759b.svg)](readme.txt) [![Code style: WPCS](https://img.shields.io/badge/code%20style-WPCS-8892bf.svg)](phpcs.xml.dist)
 
 Client sites should not greet their owners with the WordPress logo, and the login form is the page bots hit most. Most login customizer plugins ship a template marketplace and load Google Fonts; most security plugins do fifty things. This plugin does the login screen well and nothing else: no external requests, no tracking, no page builder.
 
@@ -124,29 +119,21 @@ add_filter( 'wpclp_settings', function ( $settings ) {
 
 ## FAQ
 
-**I forgot my custom login URL. How do I get back in?**
-Add `define( 'WPCLP_DISABLE_LOGIN_URL', true );` to `wp-config.php` and log in at `wp-login.php` as usual. The address was also emailed to you when you set it. Renaming the plugin folder over FTP works too, since the plugin writes nothing to `.htaccess`.
+**I forgot my custom login URL. How do I get back in?** Add `define( 'WPCLP_DISABLE_LOGIN_URL', true );` to `wp-config.php` and log in at `wp-login.php` as usual. The address was also emailed to you when you set it. Renaming the plugin folder over FTP works too, since the plugin writes nothing to `.htaccess`.
 
-**Is hiding the login URL real security?**
-It is noise reduction. Bots that hammer `/wp-login.php` get a 404 and stop filling your logs, but anyone who sees a "log in to comment" link learns the address. Strong passwords and the attempt limit do the real work.
+**Is hiding the login URL real security?** It is noise reduction. Bots that hammer `/wp-login.php` get a 404 and stop filling your logs, but anyone who sees a "log in to comment" link learns the address. Strong passwords and the attempt limit do the real work.
 
-**Which word can I use for the login URL?**
-3 to 50 lowercase letters, digits, dashes or underscores. WordPress words (`login`, `admin`, `wp-admin`, `dashboard`, `feed`, ...) and the address of any existing post or page are refused.
+**Which word can I use for the login URL?** 3 to 50 lowercase letters, digits, dashes or underscores. WordPress words (`login`, `admin`, `wp-admin`, `dashboard`, `feed`, ...) and the address of any existing post or page are refused.
 
-**My site is behind Cloudflare. Everyone gets locked out together.**
-Behind a proxy every visitor arrives from the proxy's address. Set **Visitor address comes from** to Cloudflare (or your proxy's header) and list the addresses the proxy connects from under **Trusted proxies** (for Cloudflare, the ranges published at [cloudflare.com/ips](https://www.cloudflare.com/ips/)). The header is only read when `REMOTE_ADDR` is one of those trusted proxies, so a visitor who reaches the server directly cannot fake an address. For `X-Forwarded-For`, the plugin reads the list from the right, skips trusted proxies and uses the first address that is not one; anything the client put at the left of the header is ignored.
+**My site is behind Cloudflare. Everyone gets locked out together.** Behind a proxy every visitor arrives from the proxy's address. Set **Visitor address comes from** to Cloudflare (or your proxy's header) and list the addresses the proxy connects from under **Trusted proxies** (for Cloudflare, the ranges published at [cloudflare.com/ips](https://www.cloudflare.com/ips/)). The header is only read when `REMOTE_ADDR` is one of those trusted proxies, so a visitor who reaches the server directly cannot fake an address. For `X-Forwarded-For`, the plugin reads the list from the right, skips trusted proxies and uses the first address that is not one; anything the client put at the left of the header is ignored.
 
-**I locked myself out.**
-Wait for the lockout to end, ask another administrator to click **Unlock**, or add your IP to the allowlist from another network. You can also delete the plugin's `wpclp_l_*` transients.
+**I locked myself out.** Wait for the lockout to end, ask another administrator to click **Unlock**, or add your IP to the allowlist from another network. You can also delete the plugin's `wpclp_l_*` transients.
 
-**Will it break two-factor, CAPTCHA or WooCommerce login forms?**
-No. The plugin only styles the core login screen through core hooks and does not replace the form. WooCommerce "My Account" logins go through `authenticate`, so the attempt limit covers them too.
+**Will it break two-factor, CAPTCHA or WooCommerce login forms?** No. The plugin only styles the core login screen through core hooks and does not replace the form. WooCommerce "My Account" logins go through `authenticate`, so the attempt limit covers them too.
 
-**Does the live preview change my site before I save?**
-No. The preview is a copy of the login screen shown only to you; changes go live when you click **Save Changes**.
+**Does the live preview change my site before I save?** No. The preview is a copy of the login screen shown only to you; changes go live when you click **Save Changes**.
 
-**Does the plugin store personal data?**
-Lockouts store the IP address and the username that was tried, for the last 50 lockouts, visible to administrators. Counters are temporary and expire. Everything is removed when the plugin is deleted.
+**Does the plugin store personal data?** Lockouts store the IP address and the username that was tried, for the last 50 lockouts, visible to administrators. Counters are temporary and expire. Everything is removed when the plugin is deleted.
 
 ## Development
 
