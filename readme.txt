@@ -8,7 +8,7 @@ Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Brand wp-login.php with your logo, colours and CSS in a live preview. Optional custom login URL and login attempt limits with lockout.
+Customize the WordPress login page with your logo, colours and CSS in a live preview. Optional custom login URL and login attempt limits.
 
 == Description ==
 
@@ -51,21 +51,45 @@ No external requests, no tracking, no telemetry. Lockouts store the IP address a
 
 == Frequently Asked Questions ==
 
-= I forgot my custom login URL. =
+= Is WP Custom Login Page free? =
 
-Add define( 'WPCLP_DISABLE_LOGIN_URL', true ); to wp-config.php and log in at wp-login.php. The address was also emailed to you when you set it.
+Yes. It is free, open-source software licensed GPL-2.0-or-later. It makes no external requests and has no tracking.
 
-= My site is behind Cloudflare and everyone gets locked out together. =
+= I forgot my custom login URL. How do I get back in? =
 
-Set "Visitor address comes from" to Cloudflare and paste Cloudflare's IP ranges (cloudflare.com/ips) into "Trusted proxies". The header is only read for requests that come from a trusted proxy, so it cannot be faked by connecting to the server directly.
+Add `define( 'WPCLP_DISABLE_LOGIN_URL', true );` to wp-config.php and log in at wp-login.php as usual. The address was also emailed to you when you set it. Renaming the plugin folder over FTP works too, since the plugin writes nothing to .htaccess.
 
-= Does it work with two-factor and CAPTCHA plugins? =
+= Is hiding the login URL real security? =
 
-Yes. The plugin styles the core login form through core hooks and does not replace it.
+It is noise reduction. Bots that hammer /wp-login.php get a 404 and stop filling your logs, but anyone who sees a "log in to comment" link learns the address. Strong passwords and the attempt limit do the real work.
+
+= Which word can I use for the login URL? =
+
+3 to 50 lowercase letters, digits, dashes or underscores. WordPress words (login, admin, wp-admin, dashboard, feed, ...) and the address of any existing post or page are refused.
+
+= Why does everyone get locked out together when my site is behind Cloudflare? =
+
+Behind a proxy every visitor arrives from the proxy's address. Set "Visitor address comes from" to Cloudflare (or your proxy's header) and list the addresses the proxy connects from under "Trusted proxies" (for Cloudflare, the ranges published at cloudflare.com/ips). The header is only read when REMOTE_ADDR is one of those trusted proxies, so a visitor who reaches the server directly cannot fake an address. For X-Forwarded-For, the plugin reads the list from the right, skips trusted proxies and uses the first address that is not one.
+
+= What if I lock myself out? =
+
+Wait for the lockout to end, ask another administrator to click Unlock, or add your IP to the allowlist from another network. You can also delete the plugin's wpclp_l_* transients.
+
+= Will it break two-factor, CAPTCHA or WooCommerce login forms? =
+
+No. The plugin only styles the core login screen through core hooks and does not replace the form. WooCommerce "My Account" logins go through the authenticate filter, so the attempt limit covers them too.
+
+= Does the live preview change my site before I save? =
+
+No. The preview is a copy of the login screen shown only to you; changes go live when you click Save Changes.
 
 = Does it work on multisite? =
 
-Branding and attempt limits work on every site. The custom login URL is not offered on networks in this version.
+Branding and attempt limits work on every site of a network. The custom login URL is not offered on multisite networks in this version.
+
+= Does the plugin store personal data? =
+
+Lockouts store the IP address and the username that was tried, for the last 50 lockouts, visible to administrators. Counters are temporary and expire. Everything is removed when the plugin is deleted.
 
 == Changelog ==
 
