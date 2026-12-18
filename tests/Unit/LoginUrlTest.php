@@ -98,6 +98,14 @@ final class LoginUrlTest extends TestCase {
 		$this->assertSame( '', LoginUrl::blocked_file( '/my-wp-login.php-guide/' ) );
 	}
 
+	public function test_blocked_file_catches_path_info_after_the_file() {
+		$this->assertSame( 'wp-login.php', LoginUrl::blocked_file( '/wp-login.php/x' ) );
+		$this->assertSame( 'wp-login.php', LoginUrl::blocked_file( '/blog/wp-login.php/x/?action=lostpassword' ) );
+		$this->assertSame( 'wp-register.php', LoginUrl::blocked_file( '/wp-register.php/a/b' ) );
+		$this->assertSame( 'wp-login.php', LoginUrl::blocked_file( '/wp-login.php%2Fx' ) );
+		$this->assertSame( '', LoginUrl::blocked_file( '/wp-signup.php/x', true ) );
+	}
+
 	public function test_direct_access_allowed_only_for_protected_posts() {
 		$this->assertTrue( LoginUrl::direct_access_allowed( array( 'action' => 'postpass' ) ) );
 		$this->assertFalse( LoginUrl::direct_access_allowed( array( 'action' => 'lostpassword' ) ) );

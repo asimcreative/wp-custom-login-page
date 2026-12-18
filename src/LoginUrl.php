@@ -171,14 +171,23 @@ final class LoginUrl {
 	/**
 	 * Name of the login-related core file the request points at, or "".
 	 *
+	 * Every path segment is checked, not only the last one: Apache and many
+	 * PHP setups run "/wp-login.php/anything" as wp-login.php with
+	 * "/anything" as PATH_INFO, which would otherwise show the login form
+	 * (and the custom URL in its form action) at an unblocked address.
+	 *
 	 * @param string $request_uri  $_SERVER['REQUEST_URI'].
 	 * @param bool   $is_multisite Whether this is a network (sign-up files are real pages there).
 	 * @return string e.g. "wp-login.php".
 	 */
 	public static function blocked_file( $request_uri, $is_multisite = false ) {
-		$file  = basename( self::request_path( $request_uri ) );
 		$files = $is_multisite ? self::LOGIN_ALIASES : array_merge( self::LOGIN_ALIASES, self::SIGNUP_FILES );
-		return in_array( $file, $files, true ) ? $file : '';
+		foreach ( explode( '/', self::request_path( $request_uri ) ) as $segment ) {
+			if ( in_array( $segment, $files, true ) ) {
+				return $segment;
+			}
+		}
+		return '';
 	}
 
 	/**

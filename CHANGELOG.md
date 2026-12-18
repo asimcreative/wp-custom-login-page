@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Security
+
+- With a custom login URL set, a request such as `/wp-login.php/x` still ran `wp-login.php` (the server treats `/x` as PATH_INFO), so the login form loaded at an unblocked address and its form action revealed the custom URL. Every path segment is now checked, so these requests get the 404 page too.
+
 ## 1.0.1 - 2026-12-16
 
 ### Security
