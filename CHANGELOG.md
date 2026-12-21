@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file. The format is b
 ### Security
 
 - With a custom login URL set, a request such as `/wp-login.php/x` still ran `wp-login.php` (the server treats `/x` as PATH_INFO), so the login form loaded at an unblocked address and its form action revealed the custom URL. Every path segment is now checked, so these requests get the 404 page too.
+- With a custom login URL set, `wp-login.php?action=postpass` stays reachable for the password form of protected posts. A request that made WordPress run another action at that address (`action=login` in the POST body, or `checkemail` in the query string) got the login form or a page linking to the custom URL. These requests now get the 404 page; the password form of protected posts works as before.
 
 ## 1.0.1 - 2026-12-16
 
