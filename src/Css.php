@@ -161,10 +161,14 @@ final class Css {
 	/**
 	 * Clean custom CSS written by an administrator.
 	 *
-	 * The CSS is printed inside a <style> element, so "<" is removed to make
-	 * "</style>" impossible. Legacy script vectors (expression(),
-	 * javascript: URLs, behaviour bindings) are removed as well. The result
-	 * is capped at Settings::CSS_MAX_LENGTH bytes.
+	 * The CSS is printed inside a <style> element, so every "<" that could
+	 * start a tag is removed to make "</style>" impossible; range media
+	 * queries such as "(width < 600px)" keep theirs. Legacy script vectors
+	 * (expression(), javascript: URLs, the "behavior" property and
+	 * -moz-binding) are removed as well, but not scroll-behavior or
+	 * overscroll-behavior. This repeats until nothing changes, because
+	 * removing one piece can join the text around it into another. The
+	 * result is capped at Settings::CSS_MAX_LENGTH bytes.
 	 *
 	 * @param mixed $css Raw CSS.
 	 * @return string
@@ -174,8 +178,10 @@ final class Css {
 			return '';
 		}
 		$css = str_replace( array( "\r\n", "\r", "\0" ), array( "\n", "\n", '' ), $css );
-		$css = str_replace( '<', '', $css );
-		$css = preg_replace( '/expression\s*\(|javascript\s*:|vbscript\s*:|behavior\s*:|-moz-binding\s*:/i', '', $css );
+		do {
+			$before = $css;
+			$css    = preg_replace( '/<(?=[a-z\/!?])|expression\s*\(|javascript\s*:|vbscript\s*:|(?<![\w-])behavior\s*:|-moz-binding\s*:/i', '', $css );
+		} while ( $css !== $before );
 		$css = trim( $css );
 		if ( strlen( $css ) > Settings::CSS_MAX_LENGTH ) {
 			// mb_strcut() never splits a multi-byte character.
