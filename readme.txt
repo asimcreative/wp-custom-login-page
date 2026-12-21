@@ -4,7 +4,7 @@ Tags: custom login, login page, hide login, limit login attempts, login customiz
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,10 @@ Lockouts store the IP address and the username that was tried, for the last 50 l
 
 == Changelog ==
 
+= 1.0.2 =
+* Security: with a custom login URL set, two kinds of requests still reached the login form or a page that showed the custom URL: wp-login.php followed by extra path text (/wp-login.php/x), and wp-login.php?action=postpass combined with another action. Both now get the 404 page.
+* Fix: the custom CSS filter no longer damages scroll-behavior, overscroll-behavior and range media queries such as (width < 600px).
+
 = 1.0.1 =
 * Security: proxy headers are read only when the request comes from a trusted proxy listed in the new "Trusted proxies" setting, and X-Forwarded-For is read from the right (first address that is not a trusted proxy). Before, a client could send its own X-Forwarded-For header to dodge lockouts or pose as an allowlisted address.
 
@@ -100,6 +104,9 @@ Lockouts store the IP address and the username that was tried, for the last 50 l
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Security fix for sites that use a custom login URL: two kinds of requests could still reveal it.
 
 = 1.0.1 =
 Security fix for sites that read the visitor address from a proxy header. After updating, list your proxy's addresses under "Trusted proxies", or the plugin uses the direct connection address.

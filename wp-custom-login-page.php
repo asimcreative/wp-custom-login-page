@@ -3,7 +3,7 @@
  * Plugin Name:       WP Custom Login Page
  * Plugin URI:        https://github.com/asimcreative/wp-custom-login-page
  * Description:       Brand the wp-login.php screen with your logo, colours, background and custom CSS, with a live preview. Optional custom login URL and login attempt limits with lockout.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.6
  * Tested up to:      7.2
  * Requires PHP:      7.4
@@ -23,7 +23,7 @@ if ( defined( 'WPCLP_VERSION' ) ) {
 	return;
 }
 
-define( 'WPCLP_VERSION', '1.0.1' );
+define( 'WPCLP_VERSION', '1.0.2' );
 define( 'WPCLP_FILE', __FILE__ );
 define( 'WPCLP_DIR', __DIR__ . '/' );
 
