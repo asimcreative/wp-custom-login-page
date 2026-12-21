@@ -83,7 +83,7 @@ Settings are stored in the `wpclp_settings` option and edited under **Settings â
 | Background image | `background_image_id` | image attachment ID | `0` |
 | Background image size | `background_size` | `cover`, `contain`, `repeat` | `cover` |
 | Corner radius | `form_radius` | 0-32 px | `0` |
-| Custom CSS | `custom_css` | CSS, max 20,000 bytes (`<` removed) | empty |
+| Custom CSS | `custom_css` | CSS, max 20,000 bytes (`<` is removed where it could start an HTML tag) | empty |
 | Hide "Go to site" / language switcher | `hide_back_link`, `hide_language_switcher` | bool | `false` |
 | Custom login URL | `login_slug` | 3-50 chars `a-z 0-9 - _`, not reserved | empty (off) |
 | 404 for logged-out wp-admin | `hide_wp_admin` | bool | `true` |

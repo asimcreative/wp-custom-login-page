@@ -9,6 +9,10 @@ All notable changes to this project are documented in this file. The format is b
 - With a custom login URL set, a request such as `/wp-login.php/x` still ran `wp-login.php` (the server treats `/x` as PATH_INFO), so the login form loaded at an unblocked address and its form action revealed the custom URL. Every path segment is now checked, so these requests get the 404 page too.
 - With a custom login URL set, `wp-login.php?action=postpass` stays reachable for the password form of protected posts. A request that made WordPress run another action at that address (`action=login` in the POST body, or `checkemail` in the query string) got the login form or a page linking to the custom URL. These requests now get the 404 page; the password form of protected posts works as before.
 
+### Fixed
+
+- The custom CSS filter damaged valid CSS: `scroll-behavior` and `overscroll-behavior` lost part of their name (`scroll- smooth`), and range media queries such as `@media (width < 600px)` lost the `<`. Only the old `behavior` property and a `<` that could start an HTML tag are removed now, and the filter repeats until nothing is left to remove.
+
 ## 1.0.1 - 2026-12-16
 
 ### Security

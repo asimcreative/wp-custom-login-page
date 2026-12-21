@@ -141,6 +141,18 @@ final class CssTest extends TestCase {
 		$this->assertSame( '#login > h1 a { outline: 0; }', Css::sanitize_custom_css( '#login > h1 a { outline: 0; }' ) );
 	}
 
+	public function test_custom_css_keeps_valid_modern_css() {
+		$css = "html { scroll-behavior: smooth; overscroll-behavior: none; }\n@media (400px <= width < 900px) { .login { margin: 0; } }";
+		$this->assertSame( $css, Css::sanitize_custom_css( $css ) );
+	}
+
+	public function test_custom_css_cannot_be_reassembled_from_removed_parts() {
+		$this->assertStringNotContainsString( '</', Css::sanitize_custom_css( 'a{}<-moz-binding:/style><script>' ) );
+		$this->assertStringNotContainsString( '</', Css::sanitize_custom_css( 'a{}<</style>' ) );
+		$this->assertStringNotContainsString( 'javascript:', Css::sanitize_custom_css( 'a{background:url(java<script:alert(1))}' ) );
+		$this->assertStringNotContainsString( 'expression(', Css::sanitize_custom_css( 'a{width:expresexpression(sion(1)}' ) );
+	}
+
 	public function test_custom_css_drops_script_vectors() {
 		$css = Css::sanitize_custom_css( 'a{width:expression(alert(1));background:url(javascript:alert(1));behavior: url(x.htc);-moz-binding: url(x)}' );
 		$this->assertStringNotContainsStringIgnoringCase( 'expression(', $css );

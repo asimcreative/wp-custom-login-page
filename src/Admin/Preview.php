@@ -72,7 +72,7 @@ final class Preview {
 <meta name="robots" content="noindex, nofollow" />
 <title><?php esc_html_e( 'Login page preview', 'wp-custom-login-page' ); ?></title>
 		<?php wp_print_styles(); ?>
-<style id="wpclp-preview-custom-css"><?php echo Css::sanitize_custom_css( $settings['custom_css'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Raw CSS inside a style element; the sanitizer removes "<", so it cannot close the element. ?></style>
+<style id="wpclp-preview-custom-css"><?php echo Css::sanitize_custom_css( $settings['custom_css'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Raw CSS inside a style element; the sanitizer removes every "<" that could start a tag, so it cannot close the element. ?></style>
 </head>
 <body class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>">
 <div id="login">
