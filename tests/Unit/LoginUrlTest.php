@@ -112,6 +112,15 @@ final class LoginUrlTest extends TestCase {
 		$this->assertFalse( LoginUrl::direct_access_allowed( array() ) );
 	}
 
+	public function test_direct_access_is_refused_when_wp_login_would_run_another_action() {
+		$postpass = array( 'action' => 'postpass' );
+
+		$this->assertTrue( LoginUrl::direct_access_allowed( $postpass, array( 'post_password' => 'secret' ) ) );
+		$this->assertFalse( LoginUrl::direct_access_allowed( $postpass, array( 'action' => 'login' ) ) );
+		$this->assertFalse( LoginUrl::direct_access_allowed( $postpass + array( 'key' => 'x' ) ) );
+		$this->assertFalse( LoginUrl::direct_access_allowed( $postpass + array( 'checkemail' => 'confirm' ) ) );
+	}
+
 	public function test_build() {
 		$this->assertSame( 'https://example.com/team-door/', LoginUrl::build( 'https://example.com/', 'team-door' ) );
 		$this->assertSame( 'https://example.com/team-door', LoginUrl::build( 'https://example.com', 'team-door', true, false ) );

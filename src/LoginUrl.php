@@ -194,11 +194,20 @@ final class LoginUrl {
 	 * Requests to wp-login.php that keep working even with a custom URL:
 	 * the password form of protected posts posts straight to it.
 	 *
+	 * The action in the query string is not always the one that runs: a
+	 * posted "action" wins over it, and "key" and "checkemail" switch to
+	 * another screen. Those requests would show the login form, or redirect to
+	 * the custom URL, so they are not allowed.
+	 *
 	 * @param array $query $_GET.
+	 * @param array $post  $_POST.
 	 * @return bool
 	 */
-	public static function direct_access_allowed( array $query ) {
-		return isset( $query['action'] ) && 'postpass' === $query['action'];
+	public static function direct_access_allowed( array $query, array $post = array() ) {
+		return isset( $query['action'] ) && 'postpass' === $query['action']
+			&& ( ! isset( $post['action'] ) || 'postpass' === $post['action'] )
+			&& ! isset( $query['key'] )
+			&& ! isset( $query['checkemail'] );
 	}
 
 	/**

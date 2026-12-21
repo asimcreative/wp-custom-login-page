@@ -149,6 +149,8 @@ final class CustomLoginUrl {
 		$uri   = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
 		$query = wp_unslash( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Routing only; nothing is changed.
 		$query = is_array( $query ) ? $query : array();
+		$post  = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Routing only; nothing is changed.
+		$post  = is_array( $post ) ? $post : array();
 		$home  = (string) wp_parse_url( home_url(), PHP_URL_PATH );
 
 		if ( LoginUrl::is_custom_login_request( $uri, $home, $this->settings['login_slug'], $query ) ) {
@@ -157,7 +159,7 @@ final class CustomLoginUrl {
 			return;
 		}
 
-		if ( '' !== LoginUrl::blocked_file( $uri, is_multisite() ) && ! LoginUrl::direct_access_allowed( $query ) ) {
+		if ( '' !== LoginUrl::blocked_file( $uri, is_multisite() ) && ! LoginUrl::direct_access_allowed( $query, $post ) ) {
 			$this->not_found = true;
 			$pagenow         = 'index.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Hand the request to the theme.
 		}
